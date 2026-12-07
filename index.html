@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Aishah</title><style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;min-height:100vh}main{max-width:860px;margin:auto;padding:24px 14px;display:grid;gap:22px}.hero{display:flex;gap:24px;align-items:center}.avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:center;flex:none}h1{margin:0 0 10px;font-size:2.2em}.tags span{display:inline-block;padding:2px 8px;margin:4px 4px 0 0;border-radius:4px;font-size:.8em}.links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}figure{margin:0}.ph{aspect-ratio:1;display:grid;place-items:center;border-radius:8px}figcaption{margin-top:6px;font-size:.9em}.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.prices>div{padding:16px;border-radius:8px}.prices h3{margin:0 0 6px}.prices b{font-size:1.4em}footer{text-align:center;padding:16px}@media(max-width:600px){.hero{flex-direction:column;text-align:center}.links{justify-content:center}}body{background:#0b0a0c radial-gradient(#8a5fa830 1px,transparent 1px) 0 0/8px 8px;color:#ece0d8}.card{background:#121013;border:3px solid #8a5fa8;padding:20px;box-shadow:6px 6px #6b4a3a}.avatar{border-radius:0;border:3px solid #8a5fa8}h1,h2{color:#b99ad0;text-transform:uppercase;letter-spacing:2px}.tags span{background:#8a5fa8;color:#ece0d8}.ph{background:#1c181c;color:#b99ad0}.prices>div{border:2px solid #6b4a3a}.prices b{color:#d9b8a0}a{color:#c9a8e0;font-weight:bold}footer{color:#b99ad0}.ic{display:inline-grid;place-items:center;width:32px;height:32px;border:2px solid currentColor}.ic svg{width:17px;height:17px;fill:currentColor}.ic:hover{transform:translate(-2px,-2px);box-shadow:3px 3px currentColor}
+h1{text-transform:none;letter-spacing:.5px;font-size:2.8em}
+.avatar{box-shadow:8px 8px #6b4a3a}
+h2{border-bottom:3px solid #8a5fa8;display:inline-block;padding-bottom:2px}
+.ph{border:2px solid #8a5fa8;transition:transform .15s,box-shadow .15s}figure:hover .ph{transform:translate(-3px,-3px);box-shadow:5px 5px #6b4a3a}
+.prices>div{transition:transform .15s,box-shadow .15s}.prices>div:hover{transform:translate(-3px,-3px);box-shadow:5px 5px #8a5fa8}
+.prices b{font-size:1.7em}
+
+body{background-image:radial-gradient(#8a5fa830 1px,transparent 1px),conic-gradient(from 45deg,#ffffff06 25%,transparent 0 50%,#ffffff06 0 75%,transparent 0);background-size:8px 8px,80px 80px}
+main{position:relative;z-index:1}
+.circus{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.circus i{position:absolute;bottom:-40px;opacity:.35;animation:drift linear infinite}
+.circus svg{width:100%;fill:currentColor;display:block}
+@keyframes drift{to{transform:translateY(-115vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.circus i{animation:none;display:none}}
+
+.grid{grid-template-columns:repeat(6,1fr);gap:12px}@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid .ph{border:2px solid #8a5fa8;border-radius:0;background:#1c181c}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+footer{position:fixed;left:0;bottom:0;z-index:10;padding:8px 14px;text-align:left}main{padding-bottom:60px}.grid img{object-position:center top}.grid img.ph{border:0}.grid figure{border:2px solid #8a5fa8;line-height:0}.grid figure .ph{border:0}.grid figure{position:relative}#viewer{width:min(90vw,800px);height:min(80vh,600px);padding:0;background:#121013;border:3px solid #8a5fa8;box-shadow:8px 8px #6b4a3a;color:#ece0d8}#viewer::backdrop{background:#000b}#viewer canvas{width:100%;height:100%;display:block}#viewer .close{position:absolute;top:8px;right:8px;z-index:1;width:36px;height:36px;font-size:22px;background:#121013;color:#b99ad0;border:2px solid #8a5fa8;cursor:pointer}#viewer .msg{position:absolute;inset:auto 0 12px;text-align:center;margin:0;pointer-events:none}#viewer,#viewer *{outline:none;user-select:none;-webkit-tap-highlight-color:transparent}#viewer{background:#121013 conic-gradient(from 45deg,#ffffff08 25%,transparent 0 50%,#ffffff08 0 75%,transparent 0) 0 0/60px 60px}#viewer .close{border:0;background:none;font-size:28px}#viewer .close:hover{color:#ece0d8}#viewer .original{position:absolute;left:14px;top:14px;z-index:1;display:flex;gap:8px;align-items:center;cursor:pointer;color:#b99ad0;font-size:.9em}#viewer .original input,#sprites .original input{appearance:none;width:34px;height:18px;border:2px solid #8a5fa8;position:relative;cursor:pointer;margin:0}#viewer .original input::after,#sprites .original input::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;background:#8a5fa8;transition:left .15s}#viewer .original input:checked::after,#sprites .original input:checked::after{left:18px;background:#ece0d8}h2{text-transform:none!important;letter-spacing:.5px!important}
+.drop{position:relative;top:.1em}
+.beacon-ui{--beacon-px:2px;--text:#404040;display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:calc(176*var(--beacon-px));height:calc(172*var(--beacon-px))}
+.beacon-ui.beacon-painted{--text:#3a2a4a}
+.beacon-panel>*{margin:calc(-4*var(--beacon-px)) 0 0 calc(-4*var(--beacon-px))}
+.beacon-panel{position:absolute;inset:0;box-sizing:border-box;border:calc(4*var(--beacon-px)) solid transparent;border-image-slice:4 fill;border-image-repeat:stretch;image-rendering:pixelated}
+.beacon-panel>*{position:absolute}
+.beacon-ui img,.beacon-slot{image-rendering:pixelated;position:absolute}
+.beacon-title{z-index:1}
+.beacon-slot{background-repeat:no-repeat}
+.beacon-book{cursor:grab}
+.beacon-ui .beacon-held{position:absolute;z-index:20;width:calc(16*var(--beacon-px));height:calc(16*var(--beacon-px));transform:translate(-50%,-50%);pointer-events:none}.beacon-slot[data-holds]:hover::after{content:"";position:absolute;inset:var(--beacon-px);background:#ffffff80;pointer-events:none}.beacon-slot[data-holds]{cursor:pointer}
+
+.beacon-close{cursor:pointer}
+.hotbar{padding:14px;background:#241a1f conic-gradient(from 45deg,#2e2229 25%,transparent 0 50%,#2e2229 0 75%,transparent 0) 0 0/48px 48px}
+.hotbar h2{font-size:22px;margin:0 0 6px}
+.slots{display:grid;grid-template-columns:repeat(15,1fr)}
+.slots figure{margin:0;aspect-ratio:1;background:url(art/inventory/slot.png) 0 0/100% 100%;image-rendering:pixelated;padding:calc(100%*2/18)}
+.slots figure[data-model]{cursor:pointer}
+.slots figure{position:relative}.slots figure[data-model]:hover::after{content:"";position:absolute;inset:calc(100%/18);background:#ece0d82e}
+.slots img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;image-rendering:auto}
+@media(max-width:600px){.slots{grid-template-columns:repeat(8,1fr)}}
+.creative .tabs{display:flex;gap:6px;margin:0 0 8px;align-items:center}.creative .tabs .original{margin-left:auto;display:flex;gap:8px;align-items:center;cursor:pointer;color:#b99ad0;font-size:.9em}
+.creative .tabs button{font:inherit;font-size:14px;color:#b99ad0;background:#121013;border:2px solid #8a5fa8;padding:3px 10px;cursor:pointer}
+.creative .tabs button.on{background:#8a5fa8;color:#121013}
+.slots.scroll{overflow-y:auto;scrollbar-color:#8a5fa8 #1c181c}
+.slots i{display:block;width:100%;height:100%;background-size:1600% 1600%;image-rendering:pixelated}
+.slots figure:has(i):hover::after{content:"";position:absolute;inset:calc(100%/18);background:#ece0d82e}
+#sprites{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;margin:0;width:auto;max-height:calc(100% - 90px);box-sizing:border-box;color:#ece0d8;display:none;flex-direction:column}#sprites .close{outline:none;position:absolute;right:10px;top:6px;background:none;border:0;color:#b99ad0;font-size:26px;cursor:pointer}#sprites .slots{grid-template-columns:repeat(9,40px);grid-auto-rows:40px;height:calc(min(80vh,600px) - 230px);min-height:120px}.creative .tabs{align-items:flex-start;min-height:44px}.creative .tabs button{width:30px;height:30px;padding:0;font-weight:bold;transition:height .15s}.creative .tabs button.on{height:44px;padding-bottom:10px;border:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}.slots figure .live-icon{width:100%;height:100%;border:0;display:block;pointer-events:none;background:none}</style></head><body><div class="circus" aria-hidden="true"><i style="left:30%;width:30px;color:#b99ad0;animation-duration:29s;animation-delay:-38s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:80%;width:30px;color:#8a5fa8;animation-duration:37s;animation-delay:-0s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:33%;width:29px;color:#b99ad0;animation-duration:24s;animation-delay:-30s"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/></svg></i><i style="left:70%;width:27px;color:#d9b8a0;animation-duration:38s;animation-delay:-9s"><svg viewBox="0 0 20 20"><path d="M10 0 20 10 10 20 0 10z"/></svg></i><i style="left:81%;width:16px;color:#d9b8a0;animation-duration:18s;animation-delay:-4s"><svg viewBox="0 0 20 20"><path d="M10 0 20 10 10 20 0 10z"/></svg></i><i style="left:75%;width:13px;color:#6b4a3a;animation-duration:18s;animation-delay:-17s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:76%;width:24px;color:#d9b8a0;animation-duration:30s;animation-delay:-36s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:17%;width:23px;color:#8a5fa8;animation-duration:19s;animation-delay:-8s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:27%;width:20px;color:#d9b8a0;animation-duration:38s;animation-delay:-19s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:64%;width:24px;color:#6b4a3a;animation-duration:35s;animation-delay:-37s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:74%;width:19px;color:#6b4a3a;animation-duration:39s;animation-delay:-1s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:77%;width:17px;color:#6b4a3a;animation-duration:35s;animation-delay:-36s"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/></svg></i><i style="left:13%;width:18px;color:#6b4a3a;animation-duration:27s;animation-delay:-7s"><svg viewBox="0 0 20 20"><path d="M10 0 20 10 10 20 0 10z"/></svg></i><i style="left:61%;width:27px;color:#8a5fa8;animation-duration:29s;animation-delay:-4s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i><i style="left:19%;width:12px;color:#6b4a3a;animation-duration:31s;animation-delay:-26s"><svg viewBox="0 0 20 20"><path d="M10 0 20 10 10 20 0 10z"/></svg></i><i style="left:5%;width:13px;color:#d9b8a0;animation-duration:40s;animation-delay:-37s"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6H20l-6.2 4.6 2.4 7.8L10 15.2 3.8 20l2.4-7.8L0 7.6h7.6z"/></svg></i></div><svg width="0" height="0" style="position:absolute"><filter id="inkwell-tone"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.07 0.23 0.42 0.73 0.93"/><feFuncG type="table" tableValues="0.06 0.16 0.29 0.60 0.88"/><feFuncB type="table" tableValues="0.08 0.35 0.23 0.82 0.85"/></feComponentTransfer></filter></svg><main>
+<header class="card hero">
+  <img class="avatar" src="avatar.svg" alt="Aishah">
+  <div>
+    <h1>Aishah</h1>
+    <p>Hi! I'm Aishah. I make 3D models and 2D textures for Minecraft, on commission. Below you can see some of my work.</p>
+    <div class="tags"><span>3D models</span><span>2D textures</span><span>Commissions open</span></div>
+    <nav class="links">
+      <a class="ic" href="https://x.com/greyrat_dumb" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3zm-1.2 18h1.9L6.4 3.9H4.4z"/></svg></a>
+      <a class="ic" href="#" aria-label="Discord @aishahgreyrat" title="Discord: @aishahgreyrat (click to copy)" onclick="navigator.clipboard.writeText('aishahgreyrat');this.title='copied!';return false"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a20 20 0 0 0 6 3l1.3-2a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2a20 20 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+      <a class="ic" href="mailto:inkiralet@gmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zm2 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<section class="card hotbar">
+  <h2>★ My artwork</h2>
+  <div class="slots"><figure data-model="art/1"><img src="art/1.png" alt="Knight model"></figure><figure data-model="art/3" data-scene="art/beacon/scene" data-view="0.05,0.75,-1,5"><img src="art/3.png" alt="Eter beacon model"></figure><figure data-model="art/altar" data-scene="art/altar/scene" data-view="0,0.3,-1,2.2"><img src="art/altar.png" alt="Astral altar model"></figure><figure data-model="art/game_beacon" data-scene="art/game_beacon/scene" data-view="0.6,0.5,-1,2.2"><img src="art/game_beacon.png" alt="Beacon model"></figure><figure data-model="art/torii" data-scene="art/torii/scene" data-view="0.5,0.35,-1,1.8"><iframe class="live-icon" src="previews/portal-block.html?icon" title="Torii portal" tabindex="-1" aria-hidden="true"></iframe></figure><figure data-model="art/monoliths" data-scene="art/monoliths/scene" data-view="0.3,0.55,-1,1.3"><img src="art/monoliths.png" alt="Monoliths model"></figure><figure data-model="art/biomes" data-view="-0.35,0.75,1,0.85"><img src="art/biomes.png" alt="Biome scenes"></figure><figure data-model="art/showcase" data-scene="art/showcase/scene" data-view="-0.6,0.5,-1,2.2"><i style="background-image:url(art/sprites/lumen-painted.png);background-position:6.6667% 40%"></i></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure></div>
+</section>
+
+<div id="sprites" class="card hotbar creative">
+  <h2>★ My sprites</h2>
+  <div class="tabs"><button class="on" data-sheet="lumen" title="Lumen">A</button><button data-sheet="items" title="Items">B</button><button data-sheet="heads" title="Mob heads">C</button><button data-sheet="eggs" title="Spawn eggs">D</button><button data-sheet="furnitures" title="Furnitures">E</button></div>
+  <div class="slots scroll"></div>
+</div>
+<script src="art/sprites/list.js?v=1796635008"></script>
+<script>
+// Creative-style showcase opened from the block in the 3D view: every sprite of the chosen sheet, scrolling.
+(function () {
+  const box = document.querySelector('.creative .scroll');
+  function fill(sheet) {
+    box.innerHTML = '';
+    const tiles = window.SPRITES[sheet];
+    const count = Math.max(Math.ceil(tiles.length / 9), 12) * 9;  // always enough slots to fill the window, whatever the tab
+    for (let i = 0; i < count; i++) {
+      const slot = document.createElement('figure');
+      if (tiles[i]) {
+        const sprite = document.createElement('i');
+        sprite.style.backgroundImage = `url(art/sprites/${sheet}.png?v=${window.SPRITE_VERSION})`;
+        const height = (window.SPRITE_HEIGHT || {})[sheet] || 256;  // sheets are 256 wide, some taller
+        sprite.style.backgroundSize = `1600% ${height / 16 * 100}%`;
+        sprite.style.backgroundPosition = `${tiles[i][0] / 240 * 100}% ${tiles[i][1] / (height - 16) * 100}%`;
+        slot.append(sprite);
+      }
+      box.append(slot);
+    }
+    box.scrollTop = 0;
+  }
+  document.querySelectorAll('.creative .tabs button').forEach(button => button.onclick = () => {
+    document.querySelectorAll('.creative .tabs button').forEach(other => other.classList.toggle('on', other === button));
+    sheet = button.dataset.sheet;
+    fill(sheet);
+    paint();
+  });
+  const dialog = document.getElementById('sprites');
+  let sheet = 'lumen';
+  let painted = true;
+  const paint = () => box.querySelectorAll('i').forEach(sprite => {
+    sprite.style.backgroundImage = `url(art/sprites/${sheet}${painted ? '-painted' : ''}.png?v=${window.SPRITE_VERSION})`;
+  });
+  window.SPRITES_UI = {
+    show(original) {
+      painted = !original;
+      document.getElementById('viewer').append(dialog);  // drawn inside the 3D view, as the beacon's screen
+      dialog.style.display = 'block';
+      fill(sheet);
+      paint();
+    },
+    setOriginal(original) {
+      painted = !original;
+      paint();
+    },
+    hide() {
+      dialog.style.display = 'none';
+    },
+  };
+})();
+</script>
+
+<section class="card">
+  <h2>Commissions</h2>
+  <div class="prices">
+    <div><h3><span class="drop">2</span>D sprite</h3><b>$2</b><p>Each 16×16 px sprite.</p></div>
+    <div><h3>Simple 3D model</h3><b>~$6</b><p>Base models, textured.</p></div>
+    <div><h3>Complex 3D model</h3><b>up to $20</b><p>Detailed models, textured. Price depends on the model.</p></div>
+  </div>
+  <p class="note">Message me on Discord or X to order.</p>
+</section>
+</main><dialog id="viewer"><button class="close" aria-label="Close">×</button><label class="original"><input type="checkbox"> Original colors</label><canvas></canvas><p class="msg"></p></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const dialog = document.getElementById('viewer');
+const canvas = dialog.querySelector('canvas');
+const message = dialog.querySelector('.msg');
+const originalToggle = dialog.querySelector('.original input');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, stencil: true});  // stencil: the torii's opening masks its far side
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.enablePan = false;  // panning slides the picture instead (below), so the model stays the centre it turns about
+
+// Pan (right drag, or shift + drag): the picture slides on the screen; the camera still turns about the model.
+const pan = {x: 0, y: 0, from: null};
+function applyPan() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (pan.x || pan.y) camera.setViewOffset(width, height, -pan.x, -pan.y, width, height);
+  else camera.clearViewOffset();
+}
+canvas.addEventListener('contextmenu', event => event.preventDefault());
+canvas.addEventListener('pointerdown', event => {
+  if (event.button !== 2 && !event.shiftKey) return;
+  event.stopImmediatePropagation();  // before the orbit controls see it: this drag pans, it does not turn
+  pan.from = [event.clientX - pan.x, event.clientY - pan.y];
+}, {capture: true});
+addEventListener('pointermove', event => {
+  if (!pan.from) return;
+  pan.x = event.clientX - pan.from[0];
+  pan.y = event.clientY - pan.from[1];
+  applyPan();
+});
+addEventListener('pointerup', () => {
+  if (!pan.from) return;
+  pan.from = null;
+});
+let scene = null;
+let extras = null;  // the model's own scene (flowers, effects), when it has one
+const clock = new THREE.Clock();
+
+// corners of each cube face seen from outside: top-left, top-right, bottom-left, bottom-right (0 = from, 1 = to)
+const CUBE_FACES = {
+  north: [[1,1,0], [0,1,0], [1,0,0], [0,0,0]],
+  south: [[0,1,1], [1,1,1], [0,0,1], [1,0,1]],
+  east:  [[1,1,1], [1,1,0], [1,0,1], [1,0,0]],
+  west:  [[0,1,0], [0,1,1], [0,0,0], [0,0,1]],
+  up:    [[0,1,0], [1,1,0], [0,1,1], [1,1,1]],
+  down:  [[0,0,1], [1,0,1], [0,0,0], [1,0,0]],
+};
+
+function elementMatrix(element) {
+  const rotation = (element.rotation || [0, 0, 0]).map(THREE.MathUtils.degToRad);
+  const origin = new THREE.Vector3(...(element.origin || [0, 0, 0]));
+  const order = element.type === 'mesh' ? 'XYZ' : 'ZYX';  // Blockbench turns meshes in XYZ, cubes in ZYX
+  const turn = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...rotation, order));
+  return new THREE.Matrix4().makeTranslation(origin).multiply(turn);
+}
+
+// as Blockbench: the pose adds to the bone's own rotation and origin, Euler order ZYX
+function groupMatrix(groups, uuid) {
+  if (!uuid || !groups[uuid]) return new THREE.Matrix4();
+  const group = groups[uuid];
+  const origin = new THREE.Vector3(...group.origin);
+  const turn = [
+    group.rotation[0] + group.pose_rotation[0],
+    group.rotation[1] + group.pose_rotation[1],
+    group.rotation[2] + group.pose_rotation[2],
+  ].map(THREE.MathUtils.degToRad);
+  const shift = new THREE.Vector3(...group.pose_position);
+  return groupMatrix(groups, group.parent)
+    .multiply(new THREE.Matrix4().makeTranslation(origin.clone().add(shift)))
+    .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...turn, 'ZYX')))
+    .multiply(new THREE.Matrix4().makeTranslation(origin.clone().negate()));
+}
+
+function addTriangle(out, points, uvs, light) {
+  for (let i = 0; i < 3; i++) {
+    out.positions.push(points[i].x, points[i].y, points[i].z);
+    out.uvs.push(uvs[i][0], uvs[i][1]);
+    const value = light ? light[i] : [1, 1, 1];  // baked light per corner, when the model carries it (element.shade)
+    out.colors.push(value[0], value[1], value[2]);
+  }
+}
+
+const SUN = [1.0, 0.96, 0.88];
+const SHADE = [0.9, 0.93, 1.05];
+
+function addCube(out, element, toUv, pose) {
+  const matrix = pose.clone().multiply(elementMatrix(element));
+  const origin = new THREE.Vector3(...(element.origin || [0, 0, 0]));
+  const from = element.from;
+  const to = element.to;
+  for (const [side, corners] of Object.entries(CUBE_FACES)) {
+    const face = element.faces[side];
+    if (!face || face.texture === null || face.texture === undefined) continue;
+    const points = corners.map(c => new THREE.Vector3(
+      c[0] ? to[0] : from[0], c[1] ? to[1] : from[1], c[2] ? to[2] : from[2]).sub(origin).applyMatrix4(matrix));
+    const [u1, v1, u2, v2] = face.uv;
+    const uvs = [toUv(u1, v1), toUv(u2, v1), toUv(u1, v2), toUv(u2, v2)];
+    const light = element.shade && element.shade[side];
+    const tint = side === 'up' ? SUN : SHADE;  // warm sunlight on tops, cool sky light in the shade
+    const pick = indices => light && indices.map(i => tint.map(channel => channel * light[i]));
+    addTriangle(out, [points[0], points[2], points[1]], [uvs[0], uvs[2], uvs[1]], pick([0, 2, 1]));
+    addTriangle(out, [points[1], points[2], points[3]], [uvs[1], uvs[2], uvs[3]], pick([1, 2, 3]));
+  }
+}
+
+function quadOrder(points) {
+  // shortcut: picks the vertex order with the shortest outline; fine for the flat quads Blockbench makes
+  const orders = [[0, 1, 2, 3], [0, 2, 1, 3], [0, 1, 3, 2]];
+  const outline = order => order.reduce((sum, index, i) => sum + points[index].distanceTo(points[order[(i + 1) % 4]]), 0);
+  return orders.reduce((best, order) => outline(order) < outline(best) ? order : best);
+}
+
+function addMesh(out, element, toUv, pose) {
+  const matrix = pose.clone().multiply(elementMatrix(element));
+  for (const face of Object.values(element.faces)) {
+    if (face.texture === null || face.texture === undefined) continue;
+    const keys = face.vertices;
+    const points = keys.map(key => new THREE.Vector3(...element.vertices[key]).applyMatrix4(matrix));
+    const uvs = keys.map(key => toUv(...face.uv[key]));
+    if (keys.length === 3) {
+      addTriangle(out, points, uvs);
+      continue;
+    }
+    if (keys.length !== 4) continue;
+    const [a, b, c, d] = quadOrder(points);
+    addTriangle(out, [points[a], points[b], points[c]], [uvs[a], uvs[b], uvs[c]]);
+    addTriangle(out, [points[a], points[c], points[d]], [uvs[a], uvs[c], uvs[d]]);
+  }
+}
+
+function loadTexture(url) {
+  const texture = new THREE.TextureLoader().load(url);
+  texture.magFilter = THREE.NearestFilter;
+  texture.minFilter = THREE.NearestFilter;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function buildModel(data) {
+  const toUv = (u, v) => [u / data.resolution.width, 1 - v / data.resolution.height];
+  const geometryOf = elements => {
+    const out = {positions: [], uvs: [], colors: []};
+    for (const element of elements) {
+      const pose = groupMatrix(data.groups || {}, element.parent);
+      if (element.type === 'mesh') addMesh(out, element, toUv, pose);
+      else addCube(out, element, toUv, pose);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(out.positions, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(out.uvs, 2));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(out.colors, 3));
+    geometry.computeVertexNormals();
+    return geometry;
+  };
+  const geometry = geometryOf(data.elements.filter(element => !element.spin));
+  const lit = data.lit !== false;  // every model in the biome scene's light (sun, shadows, sky); a model may opt out
+  const material = new (lit ? THREE.MeshLambertMaterial : THREE.MeshBasicMaterial)({side: data.single_sided ? THREE.FrontSide : THREE.DoubleSide, alphaTest: 0.5, vertexColors: true});
+  const painted = loadTexture(data.texture);
+  const original = loadTexture(data.texture_original || data.texture);
+  material.map = originalToggle.checked ? original : painted;
+  originalToggle.onchange = () => {
+    material.map = originalToggle.checked ? original : painted;
+    material.needsUpdate = true;
+    if (extras) extras.setOriginal(originalToggle.checked);
+  };
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = mesh.receiveShadow = lit;
+  mesh.userData.lit = lit;
+  const spinning = data.elements.filter(element => element.spin);
+  if (spinning.length) {  // a part that turns in place (a scene's update turns it), built round its own origin
+    const pivot = new THREE.Group();
+    pivot.name = 'spin';
+    pivot.position.fromArray(spinning[0].origin);
+    const part = new THREE.Mesh(geometryOf(spinning), material);
+    part.position.fromArray(spinning[0].origin).negate();
+    part.castShadow = part.receiveShadow = lit;
+    pivot.add(part);
+    mesh.add(pivot);
+  }
+  return mesh;
+}
+
+// Still water: one translucent square per cell at the given height ([x, y, z] of each cell's corner).
+function buildWater(cells) {
+  const positions = [];
+  for (const [x, y, z] of cells) {
+    positions.push(x, y, z, x, y, z + 16, x + 16, y, z, x + 16, y, z, x, y, z + 16, x + 16, y, z + 16);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.computeVertexNormals();
+  const material = new THREE.MeshLambertMaterial({color: 0x3f76e4, transparent: true, opacity: 0.72, depthWrite: false});
+  const water = new THREE.Mesh(geometry, material);
+  water.receiveShadow = true;
+  return water;
+}
+
+// A scene lit like a render: a warm low sun casting soft shadows, cool sky light filling the shade.
+function addSunlight(model, box) {
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const reach = Math.max(size.x, size.y, size.z);
+  scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a40, 1.1));
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.2);
+  sun.position.copy(center).add(new THREE.Vector3(0.8, 1.1, 0.6).normalize().multiplyScalar(reach));
+  sun.target.position.copy(center);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.6;
+  sun.shadow.radius = 3;
+  const half = reach * 0.75;
+  Object.assign(sun.shadow.camera, {left: -half, right: half, top: half, bottom: -half, near: 1, far: reach * 2.5});
+  scene.add(sun, sun.target);
+}
+
+function show(data, view, sceneName) {
+  const model = buildModel(data);
+  scene.add(model);
+  const builder = sceneName && (window.SCENES || {})[sceneName];
+  extras = builder ? builder.build(THREE, scene) : null;
+  if (extras) extras.setOriginal(originalToggle.checked);
+  clickable = extras && extras.onModelClick ? model : null;
+  if (clickable) addOutline(model);
+  const box = new THREE.Box3().setFromObject(model);
+  if (model.userData.lit) addSunlight(model, box);
+  if (data.water) {
+    const water = buildWater(data.water);
+    const paintWater = () => water.material.color.set(originalToggle.checked ? data.water_color.original : data.water_color.painted);
+    paintWater();
+    originalToggle.addEventListener('change', paintWater);
+    scene.add(water);
+  }
+  if (box.isEmpty()) box.set(new THREE.Vector3(-8, 0, -8), new THREE.Vector3(8, 16, 8));  // a scene with no model of its own
+  const size = box.getSize(new THREE.Vector3()).length();
+  const center = box.getCenter(new THREE.Vector3());
+  controls.enableDamping = false;  // drop the spin left over from the last model, or it turns this one away from its view
+  controls.update();
+  controls.enableDamping = true;
+  controls.target.copy(center);
+  camera.near = size / 1000;
+  camera.far = size * 10;  // big scenes would be cut by a fixed far plane
+  camera.position.copy(center).add(new THREE.Vector3(view[0], view[1], view[2]).normalize().multiplyScalar(size * view[3]));
+  camera.updateProjectionMatrix();
+  controls.update();
+  message.textContent = '';
+}
+
+function openModel(name, view, sceneName) {
+  hideScreens();
+  scene = new THREE.Scene();
+  extras = null;
+  clickable = null;
+  pan.x = pan.y = 0;  // each model opens centred
+  if (!dialog.open) dialog.showModal();
+  resize();
+  const models = window.MODELS || {};
+  if (sceneName && !(window.SCENES || {})[sceneName]) {
+    loadScript(sceneName + '.js', () => openModel(name, view, sceneName), () => openModel(name, view));
+    return;
+  }
+  if (models[name]) return show(models[name], view, sceneName);
+  message.textContent = 'Loading…';
+  loadScript(name + '.model.js', () => show(window.MODELS[name], view, sceneName), () => { message.textContent = '3D preview coming soon.'; });
+}
+
+function loadScript(url, onload, onerror) {
+  const script = document.createElement('script');  // a plain script, so it also works when the page is opened as a file
+  script.src = url;
+  script.onload = onload;
+  script.onerror = onerror;
+  document.head.append(script);
+}
+
+function resize() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  renderer.setPixelRatio(devicePixelRatio);
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  applyPan();
+}
+
+// A model whose scene opens something on click (the beacon's screen): lit outline on hover, opens on a click, not a drag.
+let clickable = null;
+const pointer = new THREE.Vector2();
+const raycaster = new THREE.Raycaster();
+let pressedAt = null;
+
+function addOutline(model) {
+  // a box around the whole model, as the game marks the block you look at (no inner faces);
+  // turned to the model's own heading, found as the yaw that gives the tightest box
+  const positions = model.geometry.attributes.position;
+  const point = new THREE.Vector3();
+  let best = null;
+  for (let degree = 0; degree < 90; degree++) {
+    const yaw = THREE.MathUtils.degToRad(degree);
+    const turn = new THREE.Matrix4().makeRotationY(-yaw);
+    const box = new THREE.Box3();
+    for (let i = 0; i < positions.count; i++) box.expandByPoint(point.fromBufferAttribute(positions, i).applyMatrix4(turn));
+    const size = box.getSize(new THREE.Vector3());
+    if (!best || size.x * size.z < best.area) best = {area: size.x * size.z, yaw, box, size};
+  }
+  const size = best.size.multiplyScalar(1.08);  // a lilac shell drawn behind the block: a thick rim round its outline only
+  const outline = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z), new THREE.MeshBasicMaterial({color: 0xb99ad0, side: THREE.BackSide}));
+  outline.position.copy(best.box.getCenter(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().makeRotationY(best.yaw)));
+  outline.rotation.y = best.yaw;
+  outline.visible = false;
+  model.userData.outline = outline;
+  scene.add(outline);
+}
+
+function pointingAtModel(event) {
+  if (!clickable) return false;
+  const bounds = canvas.getBoundingClientRect();
+  pointer.set((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1);
+  raycaster.setFromCamera(pointer, camera);
+  return raycaster.intersectObject(clickable, false).length > 0;
+}
+
+canvas.addEventListener('pointermove', event => {
+  if (!clickable) return;
+  const over = pointingAtModel(event);
+  clickable.userData.outline.visible = over;
+  canvas.style.cursor = over ? 'pointer' : '';
+});
+canvas.addEventListener('pointerdown', event => { pressedAt = [event.clientX, event.clientY]; });
+canvas.addEventListener('pointerup', event => {
+  const moved = pressedAt && Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 5;
+  if (!moved && pointingAtModel(event)) extras.onModelClick(dialog, originalToggle.checked);
+  pressedAt = null;
+});
+
+renderer.setAnimationLoop(() => {
+  if (!dialog.open || !scene) return;
+  controls.update();
+  if (extras && extras.update) extras.update(clock.getElapsedTime());  // not every scene animates
+  renderer.render(scene, camera);
+});
+
+document.querySelectorAll('figure[data-model]').forEach(figure => {
+  figure.style.cursor = 'pointer';
+  const view = (figure.dataset.view || '-0.25,0.3,-1,1.2').split(',').map(Number);  // camera direction x,y,z and distance in model sizes
+  figure.addEventListener('click', () => openModel(figure.dataset.model, view, figure.dataset.scene));
+});
+dialog.querySelector('.close').onclick = () => dialog.close();
+dialog.addEventListener('close', hideScreens);
+function hideScreens() {
+  if (window.BEACON_UI) window.BEACON_UI.hide();
+  if (window.SPRITES_UI) window.SPRITES_UI.hide();
+}
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+addEventListener('resize', () => { if (dialog.open) resize(); });
+</script>
+<footer>© 2026 Aishah</footer>
+</body></html>

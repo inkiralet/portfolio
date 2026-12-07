@@ -1,0 +1,19 @@
+# drafts and build tools, not part of the site
+*.py
+__pycache__/
+a-sakura.html
+b-clean.html
+c*-manga*.html
+c-manga.html
+c6-inkwell.html
+hotbar-mockup.png
+page-preview.png
+ref-avatar.png
+avatar-twitter.png
+banner-twitter.png
+art/backup-cream/
+art/kara-work/
+art/biomes-src/
+art/*-src.png
+art/*-old.png
+art/*.with-legs.js
