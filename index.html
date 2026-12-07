@@ -2,6 +2,7 @@
 h1{text-transform:none;letter-spacing:.5px;font-size:2.8em}
 .avatar{box-shadow:8px 8px #6b4a3a}
 h2{border-bottom:3px solid #8a5fa8;display:inline-block;padding-bottom:2px}
+.negotiable{margin-left:12px;color:#b99ad0;font-size:.85em;font-style:italic}
 .ph{border:2px solid #8a5fa8;transition:transform .15s,box-shadow .15s}figure:hover .ph{transform:translate(-3px,-3px);box-shadow:5px 5px #6b4a3a}
 .prices>div{transition:transform .15s,box-shadow .15s}.prices>div:hover{transform:translate(-3px,-3px);box-shadow:5px 5px #8a5fa8}
 .prices b{font-size:1.7em}
@@ -36,6 +37,7 @@ footer{position:fixed;left:0;bottom:0;z-index:10;padding:8px 14px;text-align:lef
 .slots{display:grid;grid-template-columns:repeat(15,1fr)}
 .slots figure{margin:0;aspect-ratio:1;background:url(art/inventory/slot.png) 0 0/100% 100%;image-rendering:pixelated;padding:calc(100%*2/18)}
 .slots figure[data-model]{cursor:pointer}
+.slots figure.locked{background:url(art/inventory/locked.svg) center/calc(100%*14/18) no-repeat,url(art/inventory/slot.png) 0 0/100% 100%}
 .slots figure{position:relative}.slots figure[data-model]:hover::after{content:"";position:absolute;inset:calc(100%/18);background:#ece0d82e}
 .slots img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;image-rendering:auto}
 @media(max-width:600px){.slots{grid-template-columns:repeat(8,1fr)}}
@@ -61,7 +63,7 @@ footer{position:fixed;left:0;bottom:0;z-index:10;padding:8px 14px;text-align:lef
 </header>
 <section class="card hotbar">
   <h2>★ My artwork</h2>
-  <div class="slots"><figure data-model="art/1"><img src="art/1.png" alt="Knight model"></figure><figure data-model="art/3" data-scene="art/beacon/scene" data-view="0.05,0.75,-1,5"><img src="art/3.png" alt="Eter beacon model"></figure><figure data-model="art/altar" data-scene="art/altar/scene" data-view="0,0.3,-1,2.2"><img src="art/altar.png" alt="Astral altar model"></figure><figure data-model="art/game_beacon" data-scene="art/game_beacon/scene" data-view="0.6,0.5,-1,2.2"><img src="art/game_beacon.png" alt="Beacon model"></figure><figure data-model="art/torii" data-scene="art/torii/scene" data-view="0.5,0.35,-1,1.8"><iframe class="live-icon" src="previews/portal-block.html?icon" title="Torii portal" tabindex="-1" aria-hidden="true"></iframe></figure><figure data-model="art/monoliths" data-scene="art/monoliths/scene" data-view="0.3,0.55,-1,1.3"><img src="art/monoliths.png" alt="Monoliths model"></figure><figure data-model="art/biomes" data-view="-0.35,0.75,1,0.85"><img src="art/biomes.png" alt="Biome scenes"></figure><figure data-model="art/showcase" data-scene="art/showcase/scene" data-view="-0.6,0.5,-1,2.2"><i style="background-image:url(art/sprites/lumen-painted.png);background-position:6.6667% 40%"></i></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure></div>
+  <div class="slots"><figure data-model="art/1"><img src="art/1.png" alt="Knight model"></figure><figure data-model="art/3" data-scene="art/beacon/scene" data-view="0.05,0.75,-1,5"><img src="art/3.png" alt="Eter beacon model"></figure><figure data-model="art/astral" data-view="0,0.45,-1,0.85"><img src="art/altar.png" alt="Astral altar project"></figure><figure data-model="art/biomes" data-view="-0.35,0.75,1,0.85"><img src="art/biomes.png" alt="Biome scenes"></figure><figure data-model="art/showcase" data-scene="art/showcase/scene" data-view="-0.6,0.5,-1,2.2"><i style="background-image:url(art/sprites/lumen-painted.png);background-position:6.6667% 40%"></i></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure><figure class="locked"></figure></div>
 </section>
 
 <div id="sprites" class="card hotbar creative">
@@ -124,7 +126,7 @@ footer{position:fixed;left:0;bottom:0;z-index:10;padding:8px 14px;text-align:lef
 </script>
 
 <section class="card">
-  <h2>Commissions</h2>
+  <h2>Commissions</h2> <small class="negotiable">Prices are negotiable, depending on demand.</small>
   <div class="prices">
     <div><h3><span class="drop">2</span>D sprite</h3><b>$2</b><p>Each 16×16 px sprite.</p></div>
     <div><h3>Simple 3D model</h3><b>~$6</b><p>Base models, textured.</p></div>
@@ -176,6 +178,11 @@ addEventListener('pointerup', () => {
 });
 let scene = null;
 let extras = null;  // the model's own scene (flowers, effects), when it has one
+const repaints = [];  // each model on screen swaps its texture when the original-colours box changes
+originalToggle.onchange = () => {
+  repaints.forEach(repaint => repaint());
+  if (extras) extras.setOriginal(originalToggle.checked);
+};
 const clock = new THREE.Clock();
 
 // corners of each cube face seen from outside: top-left, top-right, bottom-left, bottom-right (0 = from, 1 = to)
@@ -300,11 +307,10 @@ function buildModel(data) {
   const painted = loadTexture(data.texture);
   const original = loadTexture(data.texture_original || data.texture);
   material.map = originalToggle.checked ? original : painted;
-  originalToggle.onchange = () => {
+  repaints.push(() => {
     material.map = originalToggle.checked ? original : painted;
     material.needsUpdate = true;
-    if (extras) extras.setOriginal(originalToggle.checked);
-  };
+  });
   const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = mesh.receiveShadow = lit;
   mesh.userData.lit = lit;
@@ -356,11 +362,46 @@ function addSunlight(model, box) {
   scene.add(sun, sun.target);
 }
 
+// A composed scene: several models, each with its own scene, placed side by side (data.parts: model, scene, at, turn).
+function loadParts(parts, done) {
+  const missing = parts.flatMap(part => [
+    !(window.MODELS || {})[part.model] && part.model + '.model.js',
+    part.scene && !(window.SCENES || {})[part.scene] && part.scene + '.js',
+  ]).filter(Boolean);
+  if (!missing.length) return done();
+  loadScript(missing[0], () => loadParts(parts, done), () => { message.textContent = '3D preview coming soon.'; });
+}
+
+function buildParts(data) {
+  const all = new THREE.Group();
+  const partExtras = [];
+  for (const part of data.parts) {
+    const group = new THREE.Group();
+    group.position.fromArray(part.at || [0, 0, 0]);
+    group.rotation.y = (part.turn || 0) * Math.PI / 180;
+    const model = buildModel(window.MODELS[part.model]);
+    group.add(model);
+    const builder = part.scene && window.SCENES[part.scene];
+    if (builder) partExtras.push(builder.build(THREE, group));
+    all.add(group);
+  }
+  all.userData.lit = true;
+  extras = {
+    update: time => partExtras.forEach(part => part.update(time)),
+    setOriginal: original => partExtras.forEach(part => part.setOriginal(original)),
+  };
+  return all;
+}
+
 function show(data, view, sceneName) {
-  const model = buildModel(data);
+  if (data.parts && data.parts.some(part => !(window.MODELS || {})[part.model] || (part.scene && !(window.SCENES || {})[part.scene]))) {
+    message.textContent = 'Loading…';
+    return loadParts(data.parts, () => show(data, view, sceneName));
+  }
+  const model = data.parts ? buildParts(data) : buildModel(data);
   scene.add(model);
   const builder = sceneName && (window.SCENES || {})[sceneName];
-  extras = builder ? builder.build(THREE, scene) : null;
+  if (!data.parts) extras = builder ? builder.build(THREE, scene) : null;
   if (extras) extras.setOriginal(originalToggle.checked);
   clickable = extras && extras.onModelClick ? model : null;
   if (clickable) addOutline(model);
@@ -393,6 +434,7 @@ function openModel(name, view, sceneName) {
   scene = new THREE.Scene();
   extras = null;
   clickable = null;
+  repaints.length = 0;
   pan.x = pan.y = 0;  // each model opens centred
   if (!dialog.open) dialog.showModal();
   resize();
