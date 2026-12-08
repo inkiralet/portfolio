@@ -179,7 +179,8 @@
     show(container, original) {
       painted = !original;
       if (!root) build(container);
-      const fit = Math.min((innerWidth - 20) / 176, (innerHeight - 40) / 172);
+      const viewer = container.getBoundingClientRect();  // sized to the 3D viewer, not the window: on a big screen it covered the viewer's own controls
+      const fit = Math.min(viewer.width * 0.8 / 176, viewer.height * 0.8 / 172);
       root.style.setProperty('--beacon-px', Math.max(2, Math.floor(fit / 2) * 2) + 'px');
       paintAll();
       root.style.display = 'block';
